@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>silica / type specimen</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#efefec;color:#21222a;font:16px/1.4 'Silica Sans',sans-serif}
+body:before{content:attr(data-error);color:red}
+main{max-width:1200px;margin:auto;padding:0 34px 36px}
+header,nav,footer,.controls,.row,.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{height:82px;justify-content:space-between}
+strong,b{font-weight:600}
+strong{font-size:23px;display:flex;align-items:center;gap:12px}
+small,code,pre,footer,.tag{font:13px/1.5 'Silica Mono',monospace}
+small,.tag,footer{color:#5f6371}
+nav{gap:3px;background:#dedfdf;padding:4px;border-radius:11px}
+button{border:0;background:none;cursor:pointer;font:inherit;font-size:15px;color:inherit;border-radius:8px;padding:7px 16px}
+button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #14193324}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}
+section{background:#fff;border-radius:20px;box-shadow:0 2px 4px #0001,0 0 0 1px #00000009;overflow:hidden}
+.tester{grid-column:1/-1}
+.bar{justify-content:space-between;padding:16px 26px;border-bottom:1px solid #20202a16}
+input[type=range]{width:112px;accent-color:#555dc3}
+#sample{color:inherit;font-size:136px;letter-spacing:0;width:100%;border:0;padding:5px 28px 18px;background:transparent;outline-offset:-4px;line-height:1.22}
+.test{font-family:'Silica Sans',sans-serif}
+.mono .test{font-family:'Silica Mono',monospace}
+.heavy .test{font-weight:600}
+.controls{font-size:14px}
+#weight{border:1px solid #0002}
+.letters{padding:20px 26px 23px;font-size:clamp(21px,2.52vw,32px);line-height:1.46;overflow-wrap:anywhere}
+.letters div{margin-bottom:6px}
+.letters .num{color:#555dc3}
+.ink{background:linear-gradient(135deg,#636ed3,#4148a6);color:white;position:relative}
+.ink .bar{border:0}
+.ink svg{width:100%;display:block}
+.sizes{padding:22px 26px}
+.row{margin:10px 0;gap:24px}
+.row code{color:#696e80;min-width:50px}
+.row span{flex:1}
+.dark{background:#21222a;color:#f3f4fa}
+.dark .bar{border-color:#ffffff29}
+.dark small{color:#bebfd0}
+pre{margin:0;padding:23px 26px;font-size:16px;line-height:1.6;white-space:pre-wrap}
+em{color:#bcbaff;font-style:normal}
+footer{padding:24px 0;gap:18px}
+a{color:#434a9c;text-underline-offset:4px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}main{padding:0 14px}header{height:auto;padding:14px 0}.ink svg{max-height:220px}.bar{padding:14px}.controls{gap:6px}}
+</style>
+<main>
+<header><strong><svg width="27" height="32" viewBox="0 0 27 32" fill="#5964ca"><path d="M13 0 26 12 20 26 13 32 1 16Z"/><path d="m13 0 1 20 12-8Z" fill="#b0bafa"/><path d="M13 32 14 20 1 16Z" fill="#374194"/></svg>quartz <small>/ type lab</small></strong>
+<nav><button id="sans" aria-pressed="true">Silica Sans</button><button id="mono" aria-pressed="false">Silica Mono</button></nav>
+<small>PROOF 05 &nbsp; / &nbsp; LATIN</small></header>
+<div class="grid">
+<section class="tester"><div class="bar"><span>Type to test</span><div class="controls"><button id="weight" aria-pressed="false">Regular 400</button><input aria-label="Size" type="range" min="12" max="190" value="136" id="size"><code id="sizeOut">136 px</code></div></div>
+<input id="sample" class="test" aria-label="Type proof" value="quartz" spellcheck="false"></section>
+<section><div class="bar">Character set <small>01 / Alphabet</small></div>
+<div class="letters test"><div>ABCDEFGHIJKLM<wbr>NOPQRSTUVWXYZ</div><div>abcdefghijklm<wbr>nopqrstuvwxyz</div><div class="num">0123456789</div><div>Qq&nbsp; ag&nbsp; Rr&nbsp; I1l&nbsp; O0&nbsp; {}&nbsp; []&nbsp; ()</div></div></section>
+<section class="ink"><div class="bar">Letter study <code>535 / 1000 em</code></div>
+<svg viewBox="0 0 400 208" role="img" aria-label="Details of letter construction">
+<path d="M0 26H400M0 59H400M0 158H400M0 197H400" stroke="#ffffff55" stroke-dasharray="4 5"/>
+<text class="test" x="200" y="158" text-anchor="middle" font-size="185" fill="white">Ag</text></svg></section>
+<section><div class="bar">Interface sizes <small>02 / Text</small></div>
+<div class="sizes test">
+<div class="row"><code>13 px</code><span style="font-size:13px">Yesterday at 14:32 · 128 KiB</span></div>
+<div class="row"><code>15 px</code><span style="font-size:15px">Search applications and files</span></div>
+<div class="row"><code>16 px</code><span style="font-size:16px">Appearance and accessibility</span></div>
+<div class="row"><code>24 px</code><span style="font-size:24px">A quieter desktop</span></div>
+</div></section>
+<section class="dark"><div class="bar">Silica Mono <small>03 / mica</small></div>
+<pre><em>(def</em> (square x)
+  (* x x))
+
+<em>mica&gt;</em> (square 12)
+144</pre></section>
+</div>
+<footer class="downloads"><a href="code.html">Code proof</a> TTF</footer>
+</main>
+<script src="silica.js"></script>
+<script>
+const get=id=>document.getElementById(id)
+for(const id of ['sans','mono'])get(id).onclick=()=>{
+ document.body.classList.toggle('mono',id==='mono')
+ for(const face of ['sans','mono'])get(face).setAttribute('aria-pressed',id===face)
+}
+get('weight').onclick=()=>{
+ const heavy=document.body.classList.toggle('heavy')
+ get('weight').textContent=heavy?'Semibold 600':'Regular 400'
+ get('weight').setAttribute('aria-pressed',heavy)
+}
+get('size').oninput=()=>{
+ get('sample').style.fontSize=get('size').value+'px'
+ get('sizeOut').textContent=get('size').value+' px'
+}
+if(innerWidth<640){get('size').value=62;get('size').oninput()}
+</script>
+</html>

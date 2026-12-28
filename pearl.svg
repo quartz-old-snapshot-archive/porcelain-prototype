@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<title>Pearl • porcelain sample wallpaper</title>
+<defs>
+<linearGradient id="sky" x2="1" y2=".6"><stop stop-color="#fff4ec"/><stop offset=".55" stop-color="#d7d8f4"/><stop offset="1" stop-color="#8eadf6"/></linearGradient>
+<linearGradient id="silk" x2=".32" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="#f6ebea"/><stop offset=".7" stop-color="#b6bfed"/><stop offset="1" stop-color="#778bce"/></linearGradient>
+<linearGradient id="fold" x2=".38" y2="1"><stop stop-color="#f9fbff"/><stop offset=".4" stop-color="#a9c0fc"/><stop offset=".75" stop-color="#718ddc"/><stop offset="1" stop-color="#e7ddf8"/></linearGradient>
+<filter id="shade" x="-40%" y="-50%" width="180%" height="200%"><feGaussianBlur stdDeviation="35"/></filter>
+<path id="a" d="M-90 440 C380 400 600 670 1060 90 Q1220 -100 1600 -150 V1100 H-90Z"/>
+<path id="b" d="M-90 1020 C700 640 1070 1010 1700 30 V1100 H-90Z"/>
+<path id="c" d="M-90 1270 C440 630 1130 1220 1700 415 V1300Z"/>
+</defs>
+<rect width="1600" height="1000" fill="url(#sky)"/>
+<g fill="#545586" opacity=".38" filter="url(#shade)" transform="translate(-36 -18)"><use href="#a"/></g>
+<use href="#a" fill="url(#silk)" stroke="white" stroke-width="2"/>
+<use href="#b" fill="#6565aa" transform="translate(-30 -12)" filter="url(#shade)" opacity=".5"/>
+<use href="#b" fill="url(#fold)" stroke="#f8f8ff" stroke-width="2"/>
+<use href="#c" fill="#574a89" filter="url(#shade)" opacity=".55"/>
+<use href="#c" fill="url(#silk)" stroke="#fffbf5" stroke-width="2"/>
+</svg>

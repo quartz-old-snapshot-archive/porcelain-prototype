@@ -1,0 +1,40 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Silica Mono / Code</title>
+<style>
+body{margin:0 auto;padding:28px 4%;max-width:1080px;background:#f4f3ef;color:#202333;font:16px 'Silica Sans';--size:18px}
+header,h2,nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header{justify-content:space-between;color:#5059b9;font-size:22px}
+button,input{accent-color:#5059b9;font:inherit;color:inherit}
+button{background:none;border:1px solid;border-radius:8px;padding:6px 12px}
+nav{font-size:16px}
+section{background:white;border-radius:15px;border:1px solid #ddd;margin:16px 0;overflow:hidden}
+h2{font:600 16px 'Silica Sans';margin:0;padding:12px 22px;border-bottom:1px solid #8883}
+small{font:14px 'Silica Mono';opacity:.78}
+pre{font:var(--size)/1.48 'Silica Mono';padding:14px 22px;margin:0;overflow:auto}
+section:last-of-type{background:#202332;color:#f2f1fc}
+b{color:#6952b4}i{color:#047476;font-style:normal}
+section:last-of-type b{color:#baaaff}section:last-of-type i{color:#9ce0ca}
+#signs{font:clamp(14px,2.55vw,30px)/1.48 'Silica Mono';padding:0;margin:18px 0}
+.heavy pre,.heavy small{font-weight:600}
+</style>
+<header>silica mono / 05<nav><output>18 px</output><input aria-label="Code size" type=range min=12 max=28 value=18 oninput="document.body.style.setProperty('--size',value+'px');document.querySelector('output').value=value+' px'"><button onclick="document.body.classList.toggle('heavy')">Toggle weight</button></nav></header>
+<pre id="signs" contenteditable spellcheck=false>() [] {} &lt;&gt; :: -&gt; =&gt; &amp;&amp; || != == ..= += *= /= &amp;mut
+., :; !? ' " &#96; # $ % &amp; @ * + - / \ | ^ ~ _</pre>
+<section><h2>Rust <small>applications/irc-wire/src/lib.rs</small></h2><pre contenteditable spellcheck=false>    <b>fn</b> pop&lt;'a&gt;(&amp;<b>mut</b> self, out: &amp;'a <b>mut</b> [u8; 512]) -&gt; Result&lt;Option&lt;&amp;'a [u8]&gt;&gt; {
+        <b>if</b> <b>let</b> Some(n) = self.data[..self.used].windows(2).position(|w| w == <i>b"\r\n"</i>) {
+            <b>if</b> !self.data[..n].iter().all(|b| matches!(b, 32..=126)) {
+                <b>return</b> Err(status::INVALID_ARGUMENT);
+            }
+            out[..n].copy_from_slice(&amp;self.data[..n]);
+            self.data.copy_within(n + 2..self.used, 0);
+            self.used -= n + 2;
+            <b>return</b> Ok(Some(&amp;out[..n]));
+        }</pre></section>
+<section><h2>mica <small>build.mica</small></h2><pre contenteditable spellcheck=false>(<b>def</b> (kernel features)
+  (<b>set-env</b> <i>"CARGO_ENCODED_RUSTFLAGS"</i> (<b>capture</b> kit <i>"rustflags"</i>))
+  (<b>run</b> cargo compiler <i>"quartz-kernel"</i> <i>"--bin"</i> <i>"lattice"</i> <i>"--features"</i> features
+       bare <i>"-C"</i> <i>"link-arg=-Tlattice/link.ld"</i>)
+  (<b>copy</b> (<b>path</b> native <i>"lattice"</i>) (<b>path</b> stage <i>"lattice.elf"</i>))
+  (<b>set-env</b> <i>"QUARTZ_IMAGE"</i> (<b>path</b> stage <i>"kernel.bin"</i>))
+  (<b>run</b> kit <i>"flatten"</i> (<b>path</b> stage <i>"lattice.elf"</i>) (<b>path</b> stage <i>"kernel.bin"</i>)))</pre></section>
+<script src="silica.js"></script>

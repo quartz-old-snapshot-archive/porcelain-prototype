@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>porcelain · Appearance</title>
+<link rel="stylesheet" href="porcelain.css">
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<symbol id="palette" viewBox="0 0 20 20"><path d="M10 2a8 8 0 1 0 0 16c4 0-1-5 3-5h2c6 0 3-11-5-11Z"/><path d="M5 10h.6M8 6h.6M13 6.5h.6M15 10h.6" stroke-width="2.4"/></symbol>
+<symbol id="font" viewBox="0 0 20 20"><path d="M2 16 7 4l5 12m-8-4h6m3-3q5-2 5 2v5m0-4q-6-1-5 3 1 2 5 0"/></symbol>
+<symbol id="box" viewBox="0 0 20 20"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M2 8h16M8 8v9"/></symbol>
+<symbol id="reset" viewBox="0 0 20 20"><path d="M3 4v5h5M3 9a7 7 0 1 1 1 5"/></symbol>
+<symbol id="crystal" viewBox="0 0 20 20"><path d="M10 1 18 8 15 16 10 19 5 16 2 8ZM10 1 6 9l4 10 4-10ZM2 8l4 1h8l4-1"/></symbol>
+</svg>
+<header><span><svg><use href="#crystal"/></svg>Workspaces <i></i></span><span>porcelain &nbsp; / &nbsp; 01</span><span>quartz</span></header>
+<main>
+<section class="window settings">
+<aside>
+<h2>Settings</h2>
+<nav>
+<button data-page="appearance" aria-pressed="true"><svg><use href="#palette"/></svg>Appearance</button>
+<button data-page="type"><svg><use href="#font"/></svg>Typography</button>
+<button data-page="geometry"><svg><use href="#box"/></svg>Geometry</button>
+</nav>
+<button id="resetButton"><svg><use href="#reset"/></svg>Reset defaults</button>
+</aside>
+<article>
+<h2 id="title">Appearance</h2>
+<div class="panel" id="appearance">
+<h3>Style</h3>
+<div class="previews">
+<button data-mode="light" aria-pressed="true"><span><i></i></span>Light</button>
+<button data-mode="dark"><span><i></i></span>Dark</button>
+<button data-mode="auto"><span><i></i></span>Automatic</button>
+</div>
+<div class="card colors"><h3>Accent color</h3><div id="swatches"></div></div>
+<div class="card">
+<label>Show animations<input id="motion" type="checkbox" role="switch" checked></label>
+<label>High contrast<input id="contrast" type="checkbox" role="switch"></label>
+</div>
+</div>
+<div class="panel" id="type" hidden>
+<h3>Interface font</h3>
+<div class="card">
+<label>Silica Sans<input type="radio" name="face" value="Silica Sans" checked></label>
+<label>Adwaita Sans<input type="radio" name="face" value="Adwaita Sans"></label>
+<label>Cantarell<input type="radio" name="face" value="Cantarell"></label>
+<label>System default<input type="radio" name="face" value="system-ui"></label>
+</div>
+<h3>Heading weight</h3>
+<div class="card"><label>Weight<input id="weight" type="range" min="400" max="600" step="200" value="600"><output id="number">600</output></label></div>
+<p>Changes apply to both windows. The editor sample keeps its own monospace font.</p>
+</div>
+<div class="panel" id="geometry" hidden>
+<h3>Logical pixels at 100% scale</h3>
+<div class="card">
+<label>Spacing scale <code>4 · 8 · 12 · 16 · 24</code></label>
+<label>Header / row <code>48 / 48</code></label>
+<label>Window radius <code>16</code></label>
+<label>Card / control radius <code>12 / 8</code></label>
+<label>Switch / thumb <code>42 × 24 / 20</code></label>
+<label>Focus ring <code>2 + 2 gap</code></label>
+</div>
+<p>Solid surfaces. Shadows separate layers. Highlights follow the upper edge.</p>
+</div>
+</article></section>
+<section class="window sample">
+<h2>Type specimen</h2>
+<div class="panel">
+<div class="eyebrow" id="faceName">Silica Sans</div>
+<h1>A quieter desktop</h1>
+<p>Open a workspace, arrange two windows and write without distractions.</p>
+<div class="scale">
+<div class="heading">Window title <code id="titleMetric">16 / 22 · 600</code></div>
+<div>Interface text <code>15 / 22 · 400</code></div>
+<div class="caption">Secondary text <code>13 / 18 · 400</code></div>
+</div>
+<div class="eyebrow" id="monoName">Silica Mono</div>
+<pre>mica&gt; (+ 40 2)
+42</pre>
+<footer>14 / 21 · 400 <code id="accentCode">#5265C4</code></footer>
+</div></section>
+</main>
+<script src="silica/silica.js"></script>
+<script>
+const root = document.documentElement
+const el = id => document.getElementById(id)
+const all = selector => document.querySelectorAll(selector)
+function choose(selector, active) {
+  for (const b of all(selector)) b.setAttribute('aria-pressed', b === active)
+}
+for (const b of all('[data-page]')) b.onclick = () => {
+  choose('[data-page]', b)
+  el('title').textContent = b.textContent
+  for (const p of all('article .panel')) p.hidden = p.id !== b.dataset.page
+}
+const scheme = matchMedia('(prefers-color-scheme: dark)')
+let mode = 'light'
+function applyMode() {
+  root.classList.toggle('dark', mode === 'auto' ? scheme.matches : mode === 'dark')
+}
+scheme.onchange = applyMode
+for (const b of all('[data-mode]')) b.onclick = () => {
+  choose('[data-mode]', b)
+  mode = b.dataset.mode
+  applyMode()
+}
+const colors = {Indigo:'#5265C4',Teal:'#087D80',Green:'#328047',Amber:'#AC6500',Orange:'#C3541D',Red:'#C43D45',Violet:'#8550BF'}
+for (const [name, color] of Object.entries(colors)) {
+  const b = document.createElement('button')
+  b.title = name + ' ' + color
+  b.setAttribute('aria-label', b.title)
+  b.style.setProperty('--ink', color)
+  b.onclick = () => {
+    choose('#swatches button', b)
+    root.style.setProperty('--accent', color)
+    el('accentCode').textContent = color
+  }
+  el('swatches').append(b)
+}
+el('swatches').firstChild.click()
+el('contrast').onchange = e => root.classList.toggle('contrast', e.target.checked)
+el('motion').onchange = e => root.classList.toggle('still', !e.target.checked)
+for (const b of all('[name=face]')) b.onchange = () => {
+  root.style.setProperty('--face', b.value)
+  el('faceName').textContent = b.value
+}
+el('weight').oninput = e => {
+  const n = e.target.value
+  root.style.setProperty('--heading', n)
+  el('number').value = n
+  el('titleMetric').textContent = '16 / 22 · ' + n
+}
+el('resetButton').onclick = () => {
+  document.querySelector('[data-mode=light]').click()
+  el('swatches').firstChild.click()
+  document.querySelector('[name=face]').click()
+  el('weight').value = 600
+  el('weight').dispatchEvent(new Event('input'))
+  el('motion').checked = true
+  el('contrast').checked = false
+  root.classList.remove('contrast','still')
+}
+</script>
+</html>
